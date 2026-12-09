@@ -28,7 +28,7 @@ function Contact({ language }) {
             <p className="contact-label">LinkedIn</p>
 
             <a
-              href="https://www.linkedin.com/in/silvija-kulvietytė-5521b9281"
+              href="https://www.linkedin.com/in/silvija-kulvietyte"
               target="_blank"
               rel="noreferrer"
               className="contact-link"
