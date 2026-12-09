@@ -4,16 +4,49 @@ body,
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background-color: #f6e9ec;
+  background-color: #F6E9EC;
   font-family: "Nunito", sans-serif;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #f6e9ec !important;
+  background-color: #F6E9EC !important;
 }
 
 .App {
   min-height: 100vh;
-  background-color: #f6e9ec;
+  background-color: #F6E9EC;
+  --section-width: 85%;
+  --section-max-width: 1400px;
+}
+
+.App .navbar-box,
+.App .hero-section,
+.App .projects-section,
+.App .about-section,
+.App .contact-section {
+  width: var(--section-width);
+  max-width: var(--section-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.App .projects-section {
+  padding: 0;
+}
+
+.App .about-section,
+.App .contact-section {
+  padding-top: 90px;
+}
+
+@media (max-width: 768px) {
+  .App {
+    --section-width: 92%;
+  }
+
+  .App .about-section,
+  .App .contact-section {
+    padding-top: 50px;
+  }
 }

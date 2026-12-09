@@ -12,68 +12,136 @@
 
 .project-card {
   background-color: white;
-  border-radius: 16px;
-  overflow: hidden;
-  padding-bottom: 18px;
-  box-shadow: 0px 8px 35px rgba(0, 0, 0, 0.12);
-  transition: 0.3s;
+  border-radius: 20px;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 40px;
+  box-shadow: 0px 8px 35px rgba(0, 0, 0, 0.10);
 }
 
-.project-card:hover {
-  transform: translateY(-8px);
+/* Nuotraukos */
+
+.project-gallery {
+  min-width: 0;
+}
+
+.project-image-wrapper {
+  position: relative;
+}
+
+.project-image-button {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
 }
 
 .project-image {
+  display: block;
   width: 100%;
-  height: 220px;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
-  background-color: #f5f5f5;
+  border-radius: 12px;
+  background-color: #F5F5F5;
 }
 
-.project-image.web {
-  object-fit: cover;
+/* Nuotraukų perjungimas */
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background-color: white;
+  color: #2B2B2B;
+  font-size: 28px;
+  line-height: 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.gallery-arrow:hover {
+  background-color: #D89CA4;
+  color: white;
+}
+
+.gallery-arrow.previous {
+  left: 10px;
+}
+
+.gallery-arrow.next {
+  right: 10px;
+}
+
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.gallery-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #DDDDDD;
+  cursor: pointer;
+}
+
+.gallery-dot.active {
+  background-color: #D89CA4;
+}
+
+/* Projekto informacija */
+
+.project-info {
+  padding: 15px;
 }
 
 .project-category {
   font-family: "Nunito", sans-serif;
   font-size: 14px;
   color: #B8A0A5;
-  margin-top: 20px;
-  margin-left: 20px;
 }
 
 .project-card h3 {
   font-family: "Montserrat", sans-serif;
-  font-size: 20px;
+  font-size: 30px;
+  font-weight: 600;
   color: #2B2B2B;
-  margin-left: 20px;
-  margin-top: 8px;
+  margin-bottom: 20px;
 }
 
 .project-description {
   font-family: "Nunito", sans-serif;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 1.7;
   color: #2B2B2B;
-  margin-left: 20px;
-  margin-right: 20px;
-  margin-top: 8px;
 }
 
 .project-tech {
   font-family: "Nunito", sans-serif;
-  font-size: 13px;
-  color: #D89CA4;
-  margin-left: 20px;
-  margin-top: 12px;
+  font-size: 14px;
+  color: #B7848E;
   font-weight: 700;
+  margin-top: 20px;
 }
 
 .project-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  margin-left: 20px;
-  margin-top: 15px;
+  margin-top: 25px;
 }
 
 .project-btn {
@@ -90,7 +158,7 @@
 
 .project-btn-outline {
   border: 1px solid #D89CA4;
-  color: #D89CA4;
+  color: #B7848E;
   border-radius: 10px;
   padding: 8px 16px;
 }
@@ -99,6 +167,8 @@
   background-color: #D89CA4;
   color: white;
 }
+
+/* Padidinta nuotrauka */
 
 .image-modal-content {
   background: transparent;
@@ -110,7 +180,7 @@
   max-width: 100%;
   max-height: 85vh;
   object-fit: contain;
-  border-radius: 20px;
+  border-radius: 12px;
 }
 
 .modal-close {
@@ -118,6 +188,9 @@
   margin-left: auto;
   margin-bottom: 10px;
 }
+
+/* Mobilioji versija */
+
 @media (max-width: 768px) {
 
   .projects-title {
@@ -126,7 +199,17 @@
   }
 
   .project-card {
-    margin-bottom: 10px;
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .project-info {
+    padding: 10px;
+  }
+
+  .project-card h3 {
+    font-size: 24px;
   }
 
 }

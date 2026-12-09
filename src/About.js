@@ -8,20 +8,21 @@ import photoshopIcon from "./images/icons/photoshop.png";
 import illustratorIcon from "./images/icons/illustrator.png";
 import cppIcon from "./images/icons/cpp.png";
 import reactIcon from "./images/icons/react.png";
+import phpIcon from "./images/icons/php.svg";
+import mariadbIcon from "./images/icons/mariadb.svg";
 
-function About() {
-
+function About({ language }) {
   const tools = [
-
     { name: "HTML", image: htmlIcon },
     { name: "CSS", image: cssIcon },
     { name: "JavaScript", image: jsIcon },
+    { name: "React", image: reactIcon },
+    { name: "PHP", image: phpIcon },
+    { name: "MariaDB", image: mariadbIcon },
+    { name: "C++", image: cppIcon },
     { name: "Figma", image: figmaIcon },
     { name: "Photoshop", image: photoshopIcon },
-    { name: "Illustrator", image: illustratorIcon },
-    { name: "C++", image: cppIcon },
-    { name: "React", image: reactIcon }
-
+    { name: "Illustrator", image: illustratorIcon }
   ];
 
   return (
@@ -31,32 +32,43 @@ function About() {
 
         <div className="about-left">
 
-          <h2>Apie mane</h2>
+          <h2>
+            {language === "lt" ? "Apie mane" : "About me"}
+          </h2>
 
           <p>
-            Esu Silvija, 22 metų multimedijos ir kompiuterinio dizaino studentė
-            Vilnius Tech universitete. Domiuosi front-end svetainių kūrimu ir UI/UX dizainu.
+            {language === "lt"
+              ? "Esu Silvija, VILNIUS TECH multimedijos ir kompiuterinio dizaino ketvirto kurso studentė. Domiuosi front-end programavimu ir šiuolaikinėmis žiniatinklio technologijomis."
+              : "I'm Silvija, a fourth-year Multimedia and Computer Design student at VILNIUS TECH. I'm interested in front-end development and modern web technologies."}
           </p>
 
           <p>
-            Kuriu svetaines naudodama <span>HTML, CSS, React, JavaScript ir PHP</span>,
-            taip pat turiu pagrindus duomenų bazėse.
+            {language === "lt" ? "Kuriu svetaines naudodama " : "I build websites using "}
+            <span>HTML, CSS, JavaScript {language === "lt" ? "ir" : "and"} React</span>
+            {language === "lt"
+              ? ". Taip pat turiu PHP ir duomenų bazių pagrindus."
+              : ". I also have basic knowledge of PHP and databases."}
           </p>
 
           <p>
-            Be programavimo, kuriu iliustracijas Adobe Illustrator,
-            kurios padeda vizualiai pagerinti projektus.
+            {language === "lt"
+              ? "Turiu patirties dirbant su Figma, Adobe Photoshop ir Illustrator, todėl kurdama svetaines atsižvelgiu ir į jų vizualinę išvaizdą bei patogumą naudotojui."
+              : "I have experience with Figma, Adobe Photoshop and Illustrator, which helps me create visually appealing and user-friendly websites."}
           </p>
 
           <p>
-            Ateityje siekiu dirbti su interneto svetainių ar programėlių kūrimu bei dizainu.
+            {language === "lt"
+              ? "Siekiu tobulėti front-end programavimo srityje, įgyti praktinės patirties ir prisidėti prie realių projektų kūrimo."
+              : "My goal is to improve my front-end development skills, gain practical experience and contribute to real-world projects."}
           </p>
 
         </div>
 
         <div className="about-right">
 
-          <h3>Įrankiai</h3>
+          <h3>
+            {language === "lt" ? "Technologijos ir įrankiai" : "Technologies and tools"}
+          </h3>
 
           <div className="about-line"></div>
 
