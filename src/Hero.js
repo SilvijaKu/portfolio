@@ -1,6 +1,6 @@
 import "./Hero.css";
 import Blob from "./Blob";
-import heroImage from "./images/hero-profile.webp";
+import heroImage from "./images/silvija.jpg";
 
 function Hero({ language }) {
   return (
